@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#203864"><meta name="description" content="ابزار مطالعه، زمان‌سنج، یادداشت و تحلیل آزمون">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Kasra Toolbox</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#1e2a40;font-family:Tahoma,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}header{background:#203864;color:white;padding:20px 17px 15px;display:flex;justify-content:space-between;align-items:center}header h1{font-size:21px;margin:0}header p{margin:6px 0 0;font-size:12px;opacity:.8}header span{font-size:11px;background:#ffffff22;padding:7px;border-radius:20px}nav{display:flex;gap:6px;overflow-x:auto;padding:9px;background:#e4eaf4;position:sticky;top:0;z-index:3}button{border:0;border-radius:10px;padding:12px 14px;background:#31599b;color:white;font:inherit;cursor:pointer}nav button{white-space:nowrap;padding:9px 13px;background:#d1dced;color:#203864;font-size:12px}nav button.selected{background:#203864;color:white}main{max-width:700px;margin:auto;padding:15px}.page{display:none}.page.visible{display:block}h2{font-size:19px;margin:5px 0 15px}h3{font-size:15px}.hero,.panel,.tile,.notice{background:white;border-radius:15px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px #1b31500c}.hero{background:#e2ebfb}.hero h2{margin:0}.hero p{margin-bottom:0;color:#536580}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{color:#203864;text-align:right;min-height:85px}.tile b,.tile small{display:block}.tile small{font-size:11px;color:#66758d;margin-top:8px}.clock{text-align:center;font-size:42px;font-weight:bold;letter-spacing:2px;margin:20px 0}.smallclock{font-size:34px}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{flex:1}.secondary{background:#62748f}.light{background:#e5eaf2;color:#263b60}.danger{background:#a83e4b}input,textarea{width:100%;border:1px solid #cbd5e4;border-radius:10px;padding:12px;margin:6px 0 10px;font:inherit;background:white}textarea{min-height:130px;resize:vertical}label{display:block;font-size:13px}.muted,.notice{font-size:12px;line-height:1.8;color:#65748b}.notice{background:#fff8df;color:#6b5b27}.stats,.card,pre{background:white;border-radius:10px;padding:12px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}.card button{margin-top:8px}.filelabel{display:block;padding:12px;background:#e5eaf2;border-radius:9px;margin-top:10px}footer{text-align:center;padding:20px;color:#8290a5;font-size:11px}hr{border:0;border-top:1px solid #e1e6ef;margin:20px 0}
+</style>
+</head>
+<body>
+<header><div><h1>Kasra Toolbox</h1><p>جعبه‌ابزار مطالعه و وب</p></div><span id="installHint">نسخه موبایل</span></header>
+<nav id="nav">
+<button class="selected" data-page="home">خانه</button><button data-page="timer">زمان‌سنج</button><button data-page="notes">یادداشت</button><button data-page="exam">آزمون</button><button data-page="analyze">تحلیل</button><button data-page="pdf">PDF</button><button data-page="activity">فعالیت</button>
+</nav>
+<main>
+<section id="home" class="page visible">
+<div class="hero"><h2>سلام! آماده‌ای؟</h2><p>ابزارهای مطالعه‌ات در یک جا.</p></div>
+<div class="grid">
+<button class="tile" data-go="timer"><b>⏱️ زمان‌سنج</b><small>کرنومتر و شمارش معکوس</small></button>
+<button class="tile" data-go="notes"><b>📝 دفترچه</b><small>ذخیره متن و یادداشت</small></button>
+<button class="tile" data-go="exam"><b>🎯 آزمون</b><small>ثبت پاسخ و درصد</small></button>
+<button class="tile" data-go="analyze"><b>🔎 تحلیلگر</b><small>متن و نشانی وب</small></button>
+<button class="tile" data-go="pdf"><b>📄 تحلیل PDF</b><small>استخراج متن فایل</small></button>
+<button class="tile" data-go="activity"><b>📊 فعالیت</b><small>ثبت دستی زمان سایت‌ها</small></button>
+</div>
+<div class="notice">اطلاعات این نسخه روی همین دستگاه ذخیره می‌شود. برای یادداشت‌های مهم، از بخش پشتیبان خروجی بگیر.</div>
+</section>
+<section id="timer" class="page">
+<h2>زمان‌سنج</h2><div class="panel"><h3>کرنومتر</h3><div class="clock" id="stopwatch">۰۰:۰۰:۰۰</div><div class="actions"><button id="swStart">شروع</button><button class="secondary" id="swPause">توقف</button><button class="light" id="swReset">صفر کردن</button></div></div>
+<div class="panel"><h3>شمارش معکوس</h3><label>مدت زمان (دقیقه)<input id="countMinutes" type="number" min="1" value="25"></label><div class="clock smallclock" id="countDisplay">۲۵:۰۰</div><div class="actions"><button id="countStart">شروع</button><button class="secondary" id="countStop">توقف</button><button class="light" id="countReset">بازنشانی</button></div><p id="countMessage" class="muted"></p></div>
+</section>
+<section id="notes" class="page"><h2>دفترچه دائمی</h2><input id="noteTitle" placeholder="عنوان یادداشت"><textarea id="noteBody" placeholder="متن دلخواهت را بنویس..."></textarea><button id="noteSave">ذخیره یادداشت</button><input id="noteSearch" placeholder="جست‌وجو در یادداشت‌ها"><div id="noteList"></div></section>
+<section id="exam" class="page"><h2>ثبت عملکرد آزمون</h2><input id="examSubject" placeholder="درس یا مبحث"><input id="examTitle" placeholder="نام آزمون (اختیاری)"><div class="stats" id="examStats">صحیح: ۰ | غلط: ۰ | نزده: ۰</div>
+<div class="panel">
+<h3>ورود مستقیم تعداد پاسخ‌ها</h3>
+<label>تعداد صحیح<input id="manualCorrect" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+<label>تعداد غلط<input id="manualWrong" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+<label>تعداد نزده<input id="manualSkip" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+<button id="applyManualCounts">اعمال تعدادها</button>
+<p class="muted">با زدن این دکمه، شمارنده فعلی با اعداد واردشده جایگزین می‌شود.</p>
+</div>
+<p class="muted">یا می‌توانی پاسخ‌ها را یکی‌یکی ثبت کنی:</p>
+<div class="actions"><button id="answerCorrect">صحیح +۱</button><button id="answerWrong" class="danger">غلط +۱</button><button id="answerSkip" class="secondary">نزده +۱</button></div><p class="muted">نمره با نمره منفی محاسبه می‌شود: هر ۳ پاسخ غلط، معادل کسر ۱ پاسخ صحیح است؛ سؤال نزده نمره ندارد.</p><div class="actions"><button id="examFinish">پایان و ذخیره آزمون</button><button id="examReset" class="light">پاک‌کردن شمارنده فعلی</button></div><h3>تاریخچه و نقاط قابل تقویت</h3><button id="clearExamHistory" class="danger">حذف تمام آزمون‌های ذخیره‌شده</button><div id="examHistory"></div></section>
+<section id="analyze" class="page"><h2>تحلیل متن و URL</h2><p class="muted">متن را وارد کن یا از قابلیت اشتراک‌گذاری مرورگر به این برنامه بفرست.</p><textarea id="analysisText" placeholder="متن یا بخش انتخاب‌شده را اینجا قرار بده..."></textarea><button id="analyzeText">تحلیل متن</button><pre id="analysisOutput"></pre><hr><h3>تجزیه URL</h3><input id="urlInput" placeholder="https://example.com/path?a=1"><button id="parseUrl">تجزیه نشانی</button><pre id="urlOutput"></pre></section>
+<section id="pdf" class="page"><h2>استخراج متن PDF</h2><input id="pdfFile" type="file" accept="application/pdf"><button id="extractPdf">استخراج متن</button><p id="pdfStatus" class="muted">برای استخراج PDF متنی، اتصال اینترنت و کتابخانه PDF.js لازم است.</p><textarea id="pdfOutput" placeholder="متن PDF اینجا نمایش داده می‌شود..."></textarea><button id="sendPdfText" class="secondary">فرستادن متن به تحلیلگر</button><p class="muted">PDF اسکن‌شده به OCR نیاز دارد؛ OCR در این نسخه فعال نیست.</p></section>
+<section id="activity" class="page"><h2>گزارش فعالیت سایت‌ها</h2><p class="muted">وب‌اپ به‌تنهایی نمی‌تواند حضور در همه سایت‌های مرورگر را در پس‌زمینه ردیابی کند. فعلاً زمان‌ها را دستی ثبت کن.</p><input id="siteName" placeholder="نام یا دامنه سایت"><input id="siteMinutes" type="number" min="1" placeholder="مدت حضور (دقیقه)"><button id="addSiteTime">ثبت زمان</button><div id="siteReport"></div></section>
+<section class="page" id="backup"><h2>پشتیبان‌گیری</h2><button id="exportData">خروجی گرفتن از اطلاعات</button><label class="filelabel">بازیابی پشتیبان<input id="importData" type="file" accept="application/json"></label><p class="muted">فایل پشتیبان را در جای امن نگه دار.</p></section>
+</main>
+<footer>Kasra Toolbox · نسخه موبایل اولیه</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script>
+const $=id=>document.getElementById(id), load=async()=>JSON.parse(localStorage.getItem("kasraData")||'{"notes":[],"exams":[],"sites":[]}'), save=async d=>localStorage.setItem("kasraData",JSON.stringify(d)), fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function page(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("visible",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("selected",x.dataset.page===id));if(id==="notes")renderNotes();if(id==="exam")renderExams();if(id==="activity")renderSites()}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>page(b.dataset.page));document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>page(b.dataset.go));
+let swStart=0,swElapsed=0,swRun=false,cdEnd=0,cdInitial=0;
+function timeFmt(ms){let s=Math.max(0,Math.floor(ms/1000));return fa([Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,"0")).join(":"))}
+setInterval(()=>{$("stopwatch").textContent=timeFmt(swElapsed+(swRun?Date.now()-swStart:0));if(cdEnd){let left=cdEnd-Date.now();$("countDisplay").textContent=fa([Math.floor(Math.max(0,left)/60000),Math.floor(Math.max(0,left)%60000/1000)].map(x=>String(x).padStart(2,"0")).join(":"));if(left<=0){cdEnd=0;$("countMessage").textContent="زمان تمام شد!";if("vibrate"in navigator)navigator.vibrate([250,100,250]);}}},250);
+$("swStart").onclick=()=>{if(!swRun){swRun=true;swStart=Date.now()}};$("swPause").onclick=()=>{if(swRun){swElapsed+=Date.now()-swStart;swRun=false}};$("swReset").onclick=()=>{swElapsed=0;swRun=false};
+$("countStart").onclick=()=>{if(!cdEnd){cdInitial=Math.max(1,Number($("countMinutes").value)||1)*60000;cdEnd=Date.now()+cdInitial;$("countMessage").textContent=""}};$("countStop").onclick=()=>{cdEnd=0;$("countMessage").textContent="متوقف شد."};$("countReset").onclick=()=>{cdEnd=0;$("countDisplay").textContent=fa(String($("countMinutes").value||25).padStart(2,"0")+":00");$("countMessage").textContent=""};
+async function renderNotes(){let d=await load(),q=$("noteSearch").value.toLowerCase();$("noteList").innerHTML="";d.notes.filter(n=>(n.title+n.body).toLowerCase().includes(q)).forEach(n=>{let e=document.createElement("div");e.className="card";let h=document.createElement("b");h.textContent=n.title||"بدون عنوان";let p=document.createElement("p");p.textContent=n.body;let del=document.createElement("button");del.textContent="حذف";del.className="danger";del.onclick=async()=>{let x=await load();x.notes=x.notes.filter(a=>a.id!==n.id);await save(x);renderNotes()};e.append(h,p,del);$("noteList").append(e)})}
+$("noteSave").onclick=async()=>{let d=await load();d.notes.unshift({id:Date.now(),title:$("noteTitle").value,body:$("noteBody").value});await save(d);$("noteTitle").value=$("noteBody").value="";renderNotes()};$("noteSearch").oninput=renderNotes;
+let current={correct:0,wrong:0,skip:0};
+function currentPercent(){let total=current.correct+current.wrong+current.skip;let net=current.correct-(current.wrong/3);return total?Math.round((net/total*100)*10)/10:0}
+function examStats(){$("examStats").textContent=`صحیح: ${fa(current.correct)} | غلط: ${fa(current.wrong)} | نزده: ${fa(current.skip)} | درصد: ${fa(currentPercent())}٪`}
+$("answerCorrect").onclick=()=>{current.correct++;examStats()};$("answerWrong").onclick=()=>{current.wrong++;examStats()};$("answerSkip").onclick=()=>{current.skip++;examStats()};
+$("applyManualCounts").onclick=()=>{
+  const values=["manualCorrect","manualWrong","manualSkip"].map(id=>$(id).value.trim());
+  if(values.some(v=>v===""||!Number.isSafeInteger(Number(v))||Number(v)<0)){
+    alert("لطفاً برای هر سه مورد یک عدد صحیحِ صفر یا بیشتر وارد کن.");return;
+  }
+  current={correct:Number(values[0]),wrong:Number(values[1]),skip:Number(values[2])};
+  examStats();
+};
+$("examReset").onclick=()=>{if(confirm("شمارنده آزمون فعلی پاک شود؟")){current={correct:0,wrong:0,skip:0};examStats()}};
+$("examFinish").onclick=async()=>{let total=current.correct+current.wrong+current.skip;if(!total){alert("هنوز پاسخی ثبت نکرده‌ای.");return}let d=await load();d.exams.unshift({id:Date.now(),subject:$("examSubject").value||"نامشخص",title:$("examTitle").value,date:new Date().toLocaleDateString("fa-IR"),...current,percent:currentPercent()});await save(d);current={correct:0,wrong:0,skip:0};["manualCorrect","manualWrong","manualSkip"].forEach(id=>$(id).value=0);examStats();renderExams();alert("آزمون ذخیره شد و شمارنده فعلی صفر شد. برای پاک‌کردن سابقه، از دکمه حذف در تاریخچه استفاده کن.")};
+async function renderExams(){let d=await load(),groups={};$("examHistory").innerHTML="";d.exams.forEach(e=>{(groups[e.subject]??=[]).push(e.percent);let x=document.createElement("div");x.className="card";let info=document.createElement("div");info.textContent=`${e.subject} | ${e.title||"بدون نام"} | ${e.date}\nصحیح ${e.correct}، غلط ${e.wrong}، نزده ${e.skip} — ${e.percent}٪`;let del=document.createElement("button");del.textContent="حذف این آزمون";del.className="danger";del.onclick=async()=>{if(!confirm("این آزمون از تاریخچه حذف شود؟"))return;let z=await load();z.exams=z.exams.filter(a=>a.id!==e.id);await save(z);renderExams()};x.append(info,del);$("examHistory").append(x)});Object.entries(groups).forEach(([s,v])=>{let x=document.createElement("div");x.className="notice";x.textContent=`${s}: میانگین ${Math.round(v.reduce((a,b)=>a+b,0)/v.length)}٪`;$("examHistory").prepend(x)})}
+$("clearExamHistory").onclick=async()=>{if(!confirm("تمام آزمون‌های ذخیره‌شده و گزارش نقاط قابل تقویت حذف شوند؟ این کار برگشت‌پذیر نیست."))return;let d=await load();d.exams=[];await save(d);renderExams()};examStats();
+$("analyzeText").onclick=()=>{let s=$("analysisText").value,w=s.trim().split(/\s+/).filter(Boolean),q=(s.match(/[؟?]/g)||[]).length,nums=(s.match(/\d+/g)||[]).length;$("analysisOutput").textContent=`تعداد تقریبی کلمات: ${fa(w.length)}\\nتعداد پرسش‌ها: ${fa(q)}\\nتعداد عددها: ${fa(nums)}\\n\\nاین نسخه تحلیل آماری مقدماتی انجام می‌دهد و پاسخ مفهومی هوش مصنوعی تولید نمی‌کند.`};
+$("parseUrl").onclick=()=>{try{let u=new URL($("urlInput").value);$("urlOutput").textContent=`پروتکل: ${u.protocol}\\nدامنه: ${u.hostname}\\nمسیر: ${u.pathname}\\nپارامترها:\\n${[...u.searchParams].map(([k,v])=>k+" = "+v).join("\\n")||"ندارد"}\\nبخش انتهایی: ${u.hash||"ندارد"}\\n\\nاین ابزار URL را فقط تجزیه می‌کند و تغییری در سایت ایجاد نمی‌کند.`}catch{$("urlOutput").textContent="نشانی معتبر نیست."}};
+$("extractPdf").onclick=async()=>{let f=$("pdfFile").files[0];if(!f)return $("pdfStatus").textContent="ابتدا فایل را انتخاب کن.";if(!window.pdfjsLib)return $("pdfStatus").textContent="کتابخانه PDF.js بارگذاری نشد؛ اتصال اینترنت را بررسی کن.";try{pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";let doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,all=[];for(let i=1;i<=doc.numPages;i++){let p=await doc.getPage(i),c=await p.getTextContent();all.push(c.items.map(x=>x.str).join(" "))}$("pdfOutput").value=all.join("\\n\\n");$("pdfStatus").textContent=`استخراج ${doc.numPages} صفحه انجام شد. ترتیب متن را بررسی کن.`}catch(e){$("pdfStatus").textContent="خواندن PDF ناموفق بود؛ ممکن است فایل رمزدار یا اسکن‌شده باشد."}};
+$("sendPdfText").onclick=()=>{$("analysisText").value=$("pdfOutput").value;page("analyze")};
+$("addSiteTime").onclick=async()=>{let d=await load(),m=Number($("siteMinutes").value);if(!$("siteName").value||m<=0)return;d.sites.unshift({name:$("siteName").value,minutes:m,date:new Date().toISOString()});await save(d);$("siteName").value=$("siteMinutes").value="";renderSites()};
+async function renderSites(){let d=await load(),g={};d.sites.forEach(x=>g[x.name]=(g[x.name]||0)+x.minutes);$("siteReport").innerHTML="";Object.entries(g).sort((a,b)=>b[1]-a[1]).forEach(([n,m])=>{let x=document.createElement("div");x.className="card";x.textContent=`${n}: ${fa(m)} دقیقه ثبت‌شده`; $("siteReport").append(x)})}
+$("exportData").onclick=async()=>{let blob=new Blob([JSON.stringify(await load(),null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kasra-toolbox-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("importData").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.notes)||!Array.isArray(d.exams)||!Array.isArray(d.sites))throw 0;await save(d);alert("بازیابی انجام شد.")}catch{alert("فایل پشتیبان معتبر نیست.")}};
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+if(location.search.includes("text="))$("analysisText").value=new URLSearchParams(location.search).get("text");
+
+</script>
+</body>
