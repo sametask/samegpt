@@ -7,10 +7,21 @@
 <title>samegpt</title>
 <style>
 :root{--navy:#172554;--blue:#3157a4;--bg:#f3f6fc;--ink:#17243c;--muted:#66748d;--line:#e1e7f0;--green:#16845b;--red:#b23b4a;--gold:#a56a12}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}header{background:linear-gradient(130deg,#172554,#334e9a);color:white;padding:19px 17px 15px;display:flex;align-items:center;justify-content:space-between}header h1{font-size:22px;margin:0;letter-spacing:.3px}header p{font-size:12px;margin:6px 0 0;color:#dbe5ff}header .badge{font-size:10px;background:#ffffff20;padding:7px 10px;border-radius:20px}nav{display:flex;gap:6px;overflow-x:auto;padding:9px;background:#e6ecf7;position:sticky;top:0;z-index:5;scrollbar-width:thin}button{border:0;border-radius:10px;padding:11px 13px;background:var(--blue);color:#fff;font:inherit;font-size:13px;cursor:pointer}button:disabled{opacity:.45}nav button{white-space:nowrap;padding:9px 13px;background:#d4deef;color:#243b69;font-size:12px}nav button.selected{background:var(--navy);color:#fff}main{max-width:760px;margin:auto;padding:14px}.page{display:none}.page.visible{display:block}h2{font-size:19px;margin:5px 0 14px}h3{font-size:14px;margin:3px 0 10px}.hero,.panel,.tile,.notice,.stat,.item{background:white;border-radius:15px;padding:14px;margin-bottom:11px;box-shadow:0 2px 12px #1725540a}.hero{background:#e5edff}.hero h2{margin:0 0 7px}.hero p{margin:0;color:#536687;font-size:12px;line-height:1.8}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{width:100%;text-align:right;color:var(--navy);min-height:77px}.tile b,.tile small{display:block}.tile small{font-size:11px;color:var(--muted);margin-top:7px}.statsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{margin:0}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:23px;margin-top:8px;color:var(--navy)}.stat em{font-size:11px;font-style:normal;color:var(--muted)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{flex:1}.counter-box{margin:16px 0 18px;padding:13px 12px 14px;background:#f5f7fc;border:1px solid var(--line);border-radius:12px}.counter-box>.muted{margin:0 0 9px}.counter-actions{gap:10px;margin-bottom:12px}.counter-total-actions{padding-top:11px;border-top:1px solid var(--line)}.counter-total-actions button{flex:1 1 100%}.exam-form-actions{gap:10px;padding-top:14px;border-top:1px solid var(--line)}.exam-form-actions button{min-height:44px}.secondary{background:#64748b}.light{background:#e7edf7;color:#23395f}.danger{background:var(--red)}.success{background:var(--green)}input,textarea,select{width:100%;border:1px solid #cbd5e4;border-radius:10px;padding:11px;margin:5px 0 10px;font:inherit;font-size:13px;background:white;color:var(--ink)}textarea{min-height:100px;resize:vertical}label{display:block;font-size:12px;color:#40516d}.muted,.notice{font-size:11px;line-height:1.9;color:var(--muted)}.notice{background:#fff7e5;color:#795a20;box-shadow:none}.item{box-shadow:none;border:1px solid var(--line);margin:8px 0;padding:12px}.item p{font-size:12px;line-height:1.8;white-space:pre-wrap;margin:7px 0}.item .meta{font-size:10px;color:var(--muted);margin-top:5px}.item button{margin:5px 4px 0 0;padding:8px 10px;font-size:11px}.clock{text-align:center;font-size:39px;font-weight:bold;letter-spacing:2px;margin:18px 0;color:var(--navy)}.smallclock{font-size:32px}.bar{height:9px;background:#e7edf7;border-radius:20px;overflow:hidden;margin:8px 0}.bar span{display:block;height:100%;background:#4772c6;border-radius:20px}.pill{display:inline-block;background:#edf2fb;color:#334d80;border-radius:20px;padding:4px 8px;font-size:10px;margin:2px}.good{color:var(--green)}.bad{color:var(--red)}.empty{text-align:center;padding:18px;color:var(--muted);font-size:12px}.hidden{display:none!important}footer{text-align:center;padding:18px;color:#8490a5;font-size:10px}hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+
+#brandMark{cursor:pointer;user-select:none}header{min-height:86px}
+.easter-overlay{position:fixed;inset:0;z-index:30;background:#081329dd;display:flex;align-items:center;justify-content:center;padding:18px}
+.easter-card{position:relative;width:min(100%,520px);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#101d3c,#243f78);color:#fff;border:1px solid #8aa7e866;border-radius:22px;padding:22px;text-align:center;box-shadow:0 18px 60px #0008}
+.easter-close{position:absolute;top:12px;left:12px;background:#ffffff22;padding:7px 11px}
+.easter-photo{width:clamp(125px,38vw,190px);height:clamp(125px,38vw,190px);object-fit:cover;object-position:center 25%;border-radius:50%;border:4px solid #d8e5ff;box-shadow:0 0 0 7px #ffffff18;margin:12px auto}
+.easter-name{font-size:21px;font-weight:bold;margin:10px 0 4px}
+.easter-sign{font-family:Georgia,serif;font-style:italic;letter-spacing:1px;color:#dce7ff;font-size:17px}
+.easter-divider{width:72px;border-top:1px solid #a9c2f5;margin:18px auto}
+.ark-mark{font-size:28px;font-weight:bold;letter-spacing:5px;color:#b9d2ff}
+.easter-caption{font-size:12px;line-height:2;color:#dce7ff;margin:7px 0}
 </style>
 </head>
 <body>
-<header><div><h1>samegpt</h1><p>مدیریت مطالعه، آزمون و پیشرفت</p></div><span class="badge">نسخه ۹ · موبایل</span></header>
+<header><div><h1 id="brandMark" role="button" tabindex="0" aria-label="samegpt؛ برای نمایش ایسترگ هفت بار لمس کنید">samegpt</h1><p>مدیریت مطالعه، آزمون و پیشرفت</p></div></header>
 <nav id="nav"><button class="selected" data-page="home">خانه</button><button data-page="plan">برنامه</button><button data-page="timer">مطالعه</button><button data-page="converter">تبدیل زمان</button><button data-page="exam">آزمون</button><button data-page="review">مرور</button><button data-page="notes">یادداشت</button><button data-page="reports">گزارش</button><button data-page="settings">پشتیبان</button></nav>
 <main>
 <section id="home" class="page visible">
@@ -34,7 +45,21 @@
 <section id="reports" class="page"><h2>گزارش عملکرد</h2><div class="statsgrid"><div class="stat"><small>کل زمان مطالعه</small><strong id="allStudyTime">۰ ساعت</strong></div><div class="stat"><small>میانگین درصد آزمون</small><strong id="avgExam">—</strong></div></div><div class="panel" style="margin-top:10px"><h3>زمان مطالعه بر اساس درس</h3><div id="subjectTimeReport"></div></div><div class="panel"><h3>عملکرد آزمون بر اساس درس و مبحث</h3><div id="weaknessReport"></div></div><div class="panel"><h3>آخرین ۷ روز</h3><div id="weekReport"></div></div><p class="muted">شاخص عملکرد ترکیبی و رتبه‌بندی پیشرفته عمداً فعلاً اضافه نشده؛ اول داده‌های واقعی و کافی جمع‌آوری کنیم تا نتیجه گمراه‌کننده نباشد.</p></section>
 <section id="settings" class="page"><h2>پشتیبان‌گیری و تنظیمات</h2><div class="panel"><h3>پشتیبان اطلاعات</h3><p class="muted">اطلاعات روی همین مرورگر و همین دستگاه ذخیره می‌شود. خروجی پشتیبان را مرتباً در جای امن نگه دار.</p><div class="actions"><button id="exportData">دانلود نسخه پشتیبان</button><label class="light" style="padding:11px;border-radius:10px;text-align:center">بازیابی فایل<input id="importData" type="file" accept="application/json" style="margin-bottom:0"></label></div></div><div class="panel"><h3>وضعیت ذخیره‌سازی</h3><p class="muted" id="storageInfo"></p><button id="clearAll" class="danger">پاک‌کردن همه اطلاعات</button></div><div class="notice">نکته: نصب برنامه روی صفحه اصلی، جایگزین پشتیبان‌گیری نیست. با پاک شدن داده‌های مرورگر ممکن است اطلاعات محلی از بین بروند.</div></section>
 </main><footer>samegpt · مدیریت مطالعه · داده‌ها به‌صورت محلی ذخیره می‌شوند</footer>
-<script>
+
+<div id="easterEgg" class="easter-overlay hidden" role="dialog" aria-modal="true" aria-label="ایسترگ کسری و آرک">
+ <div class="easter-card">
+  <button class="easter-close" id="closeEaster" type="button" aria-label="بستن">✕</button>
+  <img class="easter-photo" src="assets/kasra.jpg" alt="تصویر کسری سامع کریمی">
+  <div class="easter-name">کسری سامع کریمی</div>
+  <div class="easter-sign">Kasra Same Karimi</div>
+  <div class="easter-divider"></div>
+  <div class="ark-mark">ARK</div>
+  <div class="easter-caption">دستیار هوشمند و همراه توسعه</div>
+  <div class="easter-divider"></div>
+  <div class="easter-caption">ایده و مالک پروژه: کسری سامع کریمی<br>ساخته‌شده با همکاری ARK</div>
+ </div>
+</div>
+\n<script>
 const $=id=>document.getElementById(id), KEY='samegptDataV2';
 const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -119,4 +144,14 @@ function updateMinutesConversion(){let v=$('minutesToConvert').value,out=$('minu
 function updateHoursConversion(){let hv=$('hoursToConvert').value,mv=$('extraMinutesToConvert').value,out=$('hoursConversionResult');if(!validWhole(hv)||!validWhole(mv)||Number(mv)>59){out.textContent='مجموع: —';return}let total=Number(hv)*60+Number(mv);out.textContent=Number.isSafeInteger(total)?`مجموع: ${fa(total)} دقیقه`:'عدد واردشده بیش از حد بزرگ است.'}
 $('minutesToConvert').addEventListener('input',updateMinutesConversion);['hoursToConvert','extraMinutesToConvert'].forEach(id=>$(id).addEventListener('input',updateHoursConversion));
 $('todayLabel').textContent=new Date().toLocaleDateString('fa-IR');renderHome();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+let brandTapCount=0,brandTapTimer=null;
+const brandMark=$('brandMark'),easterEgg=$('easterEgg');
+function tapBrand(){brandTapCount++;if(brandTapTimer)clearTimeout(brandTapTimer);brandTapTimer=setTimeout(()=>brandTapCount=0,1800);if(brandTapCount>=7){brandTapCount=0;clearTimeout(brandTapTimer);easterEgg.classList.remove('hidden');$('closeEaster').focus()}}
+brandMark.addEventListener('click',tapBrand);
+brandMark.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tapBrand()}});
+$('closeEaster').addEventListener('click',()=>easterEgg.classList.add('hidden'));
+easterEgg.addEventListener('click',e=>{if(e.target===easterEgg)easterEgg.classList.add('hidden')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')easterEgg.classList.add('hidden')});
+
 </script></body></html>

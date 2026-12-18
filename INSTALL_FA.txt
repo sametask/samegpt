@@ -1,4 +1,4 @@
-samegpt نسخه ۱۰
+samegpt نسخه ۱۱
 
 محتویات این پوشه را در ریشه مخزن GitHub Pages قرار بده.
 فایل index.html، manifest.webmanifest، sw.js و پوشه icons باید کنار هم باشند.
